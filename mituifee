@@ -12,7 +12,7 @@ args = sys.stdin.read().split()
 
 if len(args) < 4:
     print(f"入力が足りません、{msg}", file=sys.stderr)
-    sys.exit(0)
+    sys.exit(1)
 elif 3 < len(args) < 6:
     x = -(-float(args[3]) // 10) * 10 + float(args[2]) * 60
 
@@ -49,7 +49,7 @@ elif 3 < len(args) < 6:
         print(f"ナイトパックかどうか判別できません、{msg}", file=sys.stderr)
         sys.exit(1)
     if x > 360:
-        if len(args) == 6:
+        if len(args) == 5:
             y += float(args[4]) * f
         else:
             print(f"6時間以上なので距離料金含めて計算する必要があります、{msg}", file=sys.stderr)
@@ -59,4 +59,4 @@ else:
     sys.exit(1)
 
 print(float(y))
-exit(0)
+sys.exit(0)
