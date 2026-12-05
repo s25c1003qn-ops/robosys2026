@@ -8,11 +8,13 @@ x = 0
 y = 0
 msg= "ナイトパックか(n)そうでない(d)か、車両のクラス(ベーシック(b)、ミドル(m)、ミドルプラス(mp)、プレミアム(p)、プレミアムプラス(PP))、乗車した時間と分、6時間以上の場合は走行距離も入力してください"
 
-if len(sys.argv) < 5:
+args = sys.stdin.read().split()
+
+if len(args) < 4:
     print(f"入力が足りません、{msg}", file=sys.stderr)
-    sys.exit(1)
-elif 4 < len(sys.argv) < 7:
-    x = -(-float(sys.argv[4]) // 10) * 10 + float(sys.argv[3]) * 60
+    sys.exit(0)
+elif 3 < len(args) < 6:
+    x = -(-float(args[3]) // 10) * 10 + float(args[2]) * 60
 
     rates = {
         "b": (15, 4280.0, 5700.0, 7300.0, 21, 3200),
@@ -22,14 +24,14 @@ elif 4 < len(sys.argv) < 7:
         "pp": (52, 11780.0, 13900.0, 16900.0, 25, None),
     }
 
-    c = sys.argv[2]
+    c = args[1]
     if c not in rates:
         print(f"車種クラスを正しく入力してください、{msg}", file=sys.stderr)
         sys.exit(1)
 
     a, b, d, e, f, g = rates[c]
 
-    if sys.argv[1] == "d":
+    if args[0] == "d":
         if x <= 360:
             y = min(x * a, b)
         elif x <= 720:
@@ -38,17 +40,17 @@ elif 4 < len(sys.argv) < 7:
             y = min(d + (x - 720) * a, e)
         else:
             y = e + (x - 1440) * a
-    elif sys.argv[1] == "n" and sys.argv[2] in ("b", "m", "mp"):
+    elif args[0] == "n" and args[1] in ("b", "m", "mp"):
         y = min(x * a, g)
-    elif sys.argv[1] == "n" and sys.argv[2] in ("p", "pp"):
+    elif args[0] == "n" and args[1] in ("p", "pp"):
         print(f"プレミアムおよびプレミアムプラスにナイトパックはありません、{msg}", file=sys.stderr)
         sys.exit(1)
     else:
         print(f"ナイトパックかどうか判別できません、{msg}", file=sys.stderr)
         sys.exit(1)
     if x > 360:
-        if len(sys.argv) == 6:
-            y += float(sys.argv[5]) * f
+        if len(args) == 6:
+            y += float(args[4]) * f
         else:
             print(f"6時間以上なので距離料金含めて計算する必要があります、{msg}", file=sys.stderr)
             sys.exit(1)
