@@ -15,7 +15,7 @@
 ## インストール方法
 
 ```bash
-$ git clone https://github.com
+$ git clone https://https://github.com/s25c1003qn-ops/robosys2026/
 $ cd robosys2026
 $ chmod +x mituifee
 ```

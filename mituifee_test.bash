@@ -7,6 +7,7 @@ ng () {
     res=1
 }
 
+python3 --version
 res=0
 
 out=$(echo "d b 1 30 90" | ./mituifee)
