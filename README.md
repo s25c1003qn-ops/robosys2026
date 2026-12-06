@@ -63,8 +63,8 @@ $ bash -xv ./mituifee_test.bash
 ```
 
 ## 必要な環境
-*Ubuntu 22.04 / 24.04
-*Python 3.10~3.14
+* Ubuntu 22.04 / 24.04
+* Python 3.10~3.14
 
 ## 著作権とLICENSE
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
